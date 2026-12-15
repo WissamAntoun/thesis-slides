@@ -6,7 +6,40 @@ PhD defense slides by **Wissam Antoun** · Sorbonne Université and Inria · 10 
 
 The presentation covers two approaches to language model safety. The first studies how to detect machine-generated text and identify which model produced it. The second examines how model backdoors work and how interventions on internal representations can suppress unwanted behavior.
 
-## View the slides
+## Website
+
+Visit **[phd.wiss.dev](https://phd.wiss.dev)** for the animated slides, the PDF,
+and the embedded [defense recording](https://youtu.be/x84j0w5ejq8).
+The landing page follows PDF page 38: black, white, warm orange for reactive
+detection, and mint green for proactive control.
+
+### Run with Docker
+
+```sh
+docker build -t thesis-slides:local .
+docker run -d --name thesis-slides --restart unless-stopped \
+  -p 127.0.0.1:29991:80 -p '[::1]:29991:80' thesis-slides:local
+```
+
+Open http://localhost:29991. Nginx configuration lives in `docker/nginx.conf`;
+the landing page lives in `website/`. The build joins the committed
+`thesis_slides_html.zip.part-*` files in alphabetical order and extracts the
+animated export in a build stage. The final image contains only Nginx and the
+public website files; no slide or configuration volumes are needed.
+
+- `/`: landing page and embedded recording
+- `/slides/`: animated presentation
+- `/thesis_slides.pdf`: PDF slides
+
+After editing the landing page or replacing the PDF/ZIP parts, rebuild the image
+and recreate the container. For the home-server Compose deployment:
+
+```sh
+cd /home/wissam/repos/home-server
+docker compose up -d --no-deps --build phd-slides
+```
+
+## View the slides offline
 
 1. Download [Part A](thesis_slides_html.zip.part-a) and [Part B](thesis_slides_html.zip.part-b) into the same folder.
 2. Open a terminal in that folder and run this command to reassemble the ZIP on macOS or Linux.

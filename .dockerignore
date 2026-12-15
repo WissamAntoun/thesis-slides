@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!docker/
+!docker/**
+!website/
+!website/**
+!thesis_slides.pdf
+!thesis_slides_html.zip.part-*
