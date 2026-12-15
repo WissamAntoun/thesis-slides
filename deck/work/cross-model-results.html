@@ -1,0 +1,102 @@
+<section id="cross-model-results">
+  <h2>Cross-model detection by generator size</h2>
+  <div class="matrix" role="table" aria-label="Mean cross-model ROC-AUC in percent, by source and target parameter counts">
+    <div class="target-axis">Target generator · test</div>
+    <div class="matrix-row" role="row">
+      <div role="columnheader" class="source-axis">Source · train</div>
+      <div role="columnheader">&lt;1B</div>
+      <div role="columnheader">1–&lt;30B</div>
+      <div role="columnheader">30–70B</div>
+    </div>
+    <div class="matrix-row" role="row">
+      <div role="rowheader">&lt;1B</div>
+      <div role="cell" class="score" data-row="small" style="--strength: 33%">97.8</div>
+      <div role="cell" class="score" data-row="small" style="--strength: 28%">96.9</div>
+      <div role="cell" class="score" data-row="small" data-large style="--strength: 6%">91.9</div>
+    </div>
+    <div class="matrix-row" role="row">
+      <div role="rowheader">1–&lt;30B</div>
+      <div role="cell" class="score" style="--strength: 29%">97.2</div>
+      <div role="cell" class="score" style="--strength: 28%">97.1</div>
+      <div role="cell" class="score" data-large style="--strength: 18%">94.7</div>
+    </div>
+    <div class="matrix-row" role="row">
+      <div role="rowheader">30–70B</div>
+      <div role="cell" class="score" style="--strength: 19%">94.9</div>
+      <div role="cell" class="score" style="--strength: 20%">95.1</div>
+      <div role="cell" class="score" data-large style="--strength: 15%">94.0</div>
+    </div>
+  </div>
+  <div class="text-small text-muted">Approx. ROC-AUC (%) · 43 generators · distinct source–target pairs</div>
+  <div class="step-controls">
+    <button class="btn btn-ghost" type="button" data-step="all" aria-pressed="true">Overview</button>
+    <button class="btn btn-ghost" type="button" data-step="small" aria-pressed="false">Small source</button>
+    <button class="btn btn-ghost" type="button" data-step="large" aria-pressed="false">Large target</button>
+  </div>
+</section>
+<style>
+  #cross-model-results {
+    display: grid;
+    gap: calc(var(--font-size-base, 14px) * .75);
+  }
+  #cross-model-results .matrix {
+    display: grid;
+    gap: .3rem;
+  }
+  #cross-model-results .matrix-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 1fr));
+    gap: .3rem;
+    align-items: center;
+    text-align: center;
+  }
+  #cross-model-results .target-axis {
+    margin-inline-start: 25%;
+    text-align: center;
+  }
+  #cross-model-results [role="columnheader"],
+  #cross-model-results [role="rowheader"],
+  #cross-model-results .target-axis {
+    font-weight: 500;
+  }
+  #cross-model-results .score {
+    padding-block: .62rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground);
+    background: color-mix(in srgb, var(--viz-series-1) var(--strength), var(--background));
+    transition: background-color 240ms ease, transform 240ms ease;
+  }
+  #cross-model-results .matrix[data-focus="small"] .score:not([data-row="small"]),
+  #cross-model-results .matrix[data-focus="large"] .score:not([data-large]) {
+    background: var(--muted);
+  }
+  #cross-model-results .matrix[data-focus="small"] .score[data-row="small"],
+  #cross-model-results .matrix[data-focus="large"] .score[data-large] {
+    transform: translateY(-2px);
+    box-shadow: inset 0 -2px var(--viz-series-1);
+    font-weight: 500;
+  }
+  #cross-model-results .step-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #cross-model-results .score { transition: none; }
+  }
+</style>
+<script>
+  {
+    const root = document.getElementById("cross-model-results");
+    const matrix = root.querySelector(".matrix");
+    const steps = root.querySelectorAll("button[data-step]");
+    for (const step of steps) {
+      step.addEventListener("click", () => {
+        matrix.dataset.focus = step.dataset.step;
+        for (const button of steps) {
+          button.setAttribute("aria-pressed", String(button === step));
+        }
+      });
+    }
+  }
+</script>
